@@ -1,0 +1,5 @@
+local relay = peripheral.wrap(arg[1])
+relay.setOutput("top", 15)
+sleep(5)
+relay.setOutput("top", 0)
+--select(2,debug.getupvalue(multishell.getCount,1))[multishell.getCurrent()].bInteracted = true

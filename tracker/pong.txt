@@ -1,0 +1,12 @@
+local modem = peripheral.find("modem")
+modem.open(43)
+
+while true do
+	local pos = {pass = "please"}
+	pos.x, pos.y, pos.z = locate([timeout=2 [, debug=false]])
+	transmit(683, 43, pos)
+
+	repeat
+		local event, side, channel, replyChannel, message, distance = os.pullEvent("modem_message")
+	until message == "ping"
+end
